@@ -1,0 +1,701 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #070b12;
+    color: #eef2ff;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.container {
+    max-width: 1100px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ========== ЖИВОЙ ЛОГОТИП ========== */
+.logo {
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: clamp(40px, 10vw, 64px);
+    display: inline-block;
+    cursor: pointer;
+}
+
+.logo--live {
+    background: linear-gradient(90deg, #2c5f8a, #4a9fc5, #2c5f8a, #6ab0d0, #2c5f8a);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: liveGlow 3s ease infinite;
+    transition: all 0.3s ease;
+}
+
+.logo--live:hover {
+    animation: pulseGlow 0.8s ease infinite;
+    transform: scale(1.02);
+}
+
+@keyframes liveGlow {
+    0% { background-position: 0% center; text-shadow: 0 0 0px rgba(44, 95, 138, 0); }
+    50% { background-position: 100% center; text-shadow: 0 0 12px rgba(74, 159, 197, 0.5); }
+    100% { background-position: 0% center; text-shadow: 0 0 0px rgba(44, 95, 138, 0); }
+}
+
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 0px #2c5f8a; }
+    50% { text-shadow: 0 0 20px #4a9fc5; }
+    100% { text-shadow: 0 0 0px #2c5f8a; }
+}
+
+.logo-mini {
+    font-size: clamp(18px, 5vw, 20px);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #ffffff, #8b9dc3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: clamp(24px, 6vw, 32px);
+    text-align: center;
+}
+
+/* Hero */
+.hero {
+    margin-bottom: clamp(24px, 6vw, 32px);
+}
+
+.hero__title {
+    font-size: clamp(28px, 8vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #ffffff, #b9c8e8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero__desc {
+    font-size: clamp(14px, 4vw, 17px);
+    color: #8e9aaf;
+    font-weight: 400;
+}
+
+.about {
+    max-width: 580px;
+    margin: 0 auto clamp(24px, 6vw, 40px);
+    padding: 0 16px;
+}
+
+.about__text {
+    color: #9aa4bf;
+    font-size: clamp(13px, 3.5vw, 15px);
+    line-height: 1.5;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: clamp(12px, 4vw, 16px) clamp(28px, 8vw, 44px);
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 48px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-family: inherit;
+}
+
+.btn--glow {
+    background: linear-gradient(90deg, #2c5f8a, #4a9fc5, #2c5f8a);
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 4px 20px rgba(44, 95, 138, 0.4);
+    animation: shimmer 3s ease infinite;
+}
+
+.btn--glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(44, 95, 138, 0.6);
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+
+.btn--primary {
+    background: #2c5f8a;
+    color: white;
+}
+
+.btn--primary:hover {
+    background: #1e4a6e;
+    transform: translateY(-2px);
+}
+
+.cta-block {
+    margin: clamp(24px, 6vw, 32px) 0;
+}
+
+.info-row {
+    margin-top: 16px;
+    color: #5e6f8d;
+    font-size: clamp(11px, 3vw, 13px);
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Payment Page */
+.payment-container {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.payment-card {
+    background: #0f1420;
+    border-radius: clamp(24px, 5vw, 36px);
+    padding: clamp(24px, 5vw, 48px) clamp(20px, 5vw, 44px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+.back-link {
+    position: absolute;
+    top: clamp(16px, 4vw, 28px);
+    left: clamp(16px, 4vw, 32px);
+}
+
+.back-btn {
+    color: #8e9aaf;
+    text-decoration: none;
+    font-size: clamp(12px, 3.5vw, 14px);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.back-btn:hover {
+    color: #ffffff;
+}
+
+.payment__title {
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: 600;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.payment__subtitle {
+    color: #8e9aaf;
+    font-size: clamp(12px, 3.5vw, 14px);
+    text-align: center;
+    margin-bottom: clamp(24px, 6vw, 32px);
+}
+
+/* ========== ТАРИФЫ — СТРОГИЙ ПРЕМИАЛЬНЫЙ СТИЛЬ ========== */
+.tariffs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: clamp(12px, 3vw, 16px);
+    margin-bottom: clamp(24px, 6vw, 32px);
+}
+
+.tariff {
+    background: #0f1420;
+    border: 1px solid #2a2f3e;
+    border-radius: clamp(14px, 3vw, 18px);
+    padding: clamp(18px, 4vw, 24px) clamp(12px, 3vw, 16px);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    backdrop-filter: blur(4px);
+}
+
+.tariff:hover {
+    border-color: #4a9fc5;
+    transform: translateY(-3px);
+    background: #121724;
+}
+
+.tariff.selected {
+    border-color: #4a9fc5;
+    background: linear-gradient(135deg, #121a28, #0e1622);
+    box-shadow: 0 0 0 2px rgba(74, 159, 197, 0.2), 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.tariff--popular {
+    border-color: #4a9fc5;
+    background: linear-gradient(135deg, #111827, #0e1422);
+}
+
+.tariff--trial {
+    border-color: rgba(74, 159, 197, 0.4);
+}
+
+.tariff-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4a9fc5;
+    color: #0a0e1a;
+    font-size: clamp(9px, 2.5vw, 11px);
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 30px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(74, 159, 197, 0.4);
+    text-transform: uppercase;
+}
+
+.tariff-period {
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-feature-settings: 'tnum';
+}
+
+.tariff-price {
+    font-size: clamp(26px, 6vw, 34px);
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+    font-feature-settings: 'tnum';
+}
+
+.tariff-note {
+    font-size: clamp(10px, 3vw, 11px);
+    color: #6b7c9e;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+/* Кошелек с стрелкой */
+.wallet-section {
+    background: #0a0e18;
+    border-radius: clamp(20px, 5vw, 24px);
+    padding: clamp(16px, 4vw, 24px);
+    text-align: center;
+    margin: clamp(16px, 4vw, 24px) 0;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.wallet-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.wallet-label-large {
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 1.5px;
+    color: #8e9aaf;
+    font-weight: 500;
+}
+
+.arrow-down {
+    font-size: clamp(20px, 5vw, 24px);
+    color: #4a9fc5;
+    animation: bounce 1.2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+.wallet-number-large {
+    font-size: clamp(18px, 5vw, 26px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    font-family: monospace;
+    margin-bottom: 16px;
+    word-break: break-all;
+    padding: 0 8px;
+}
+
+.copy-btn-large {
+    background: #2c5f8a;
+    border: none;
+    padding: clamp(8px, 3vw, 10px) clamp(20px, 6vw, 28px);
+    border-radius: 40px;
+    color: white;
+    font-size: clamp(12px, 3.5vw, 14px);
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.copy-btn-large:hover {
+    background: #1e4a6e;
+    transform: scale(1.02);
+}
+
+/* ВАЖНОЕ УВЕДОМЛЕНИЕ */
+.important-notice {
+    background: rgba(230, 126, 34, 0.08);
+    border-left: 4px solid #e67e22;
+    border-radius: clamp(12px, 3vw, 16px);
+    padding: clamp(16px, 4vw, 20px) clamp(16px, 4vw, 24px);
+    margin: clamp(16px, 4vw, 24px) 0;
+    text-align: left;
+}
+
+.notice-icon {
+    font-size: clamp(24px, 6vw, 28px);
+    margin-bottom: 8px;
+}
+
+.notice-title {
+    font-size: clamp(11px, 3vw, 13px);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #e67e22;
+    margin-bottom: 12px;
+}
+
+.notice-text {
+    font-size: clamp(12px, 3.5vw, 14px);
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+.notice-text strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.selected-tariff-info {
+    text-align: center;
+    font-size: clamp(12px, 3.5vw, 14px);
+    color: #8e9aaf;
+    margin: 16px 0;
+    padding: 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+}
+
+.selected-tariff-info strong {
+    color: #4a9fc5;
+    font-size: clamp(14px, 4vw, 16px);
+}
+
+.pay-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #2c5f8a, #3a7ca5);
+    border: none;
+    border-radius: clamp(14px, 4vw, 16px);
+    padding: clamp(14px, 4vw, 18px);
+    color: white;
+    font-size: clamp(16px, 4.5vw, 18px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+}
+
+.pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(44,95,138,0.5);
+}
+
+.delivery-notice {
+    background: linear-gradient(135deg, #0a1420, #0c1624);
+    border: 1px solid rgba(44, 95, 138, 0.4);
+    border-radius: clamp(20px, 5vw, 24px);
+    padding: clamp(20px, 5vw, 28px) clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.delivery-icon {
+    font-size: clamp(32px, 8vw, 40px);
+    margin-bottom: 12px;
+}
+
+.delivery-title {
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 2px;
+    color: #4a9fc5;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.delivery-text {
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.delivery-time {
+    font-size: clamp(11px, 3vw, 13px);
+    color: #8e9aaf;
+}
+
+.instruction {
+    text-align: center;
+    color: #6b7280;
+    font-size: clamp(10px, 3vw, 12px);
+    line-height: 1.5;
+    margin-top: 16px;
+}
+
+hr {
+    border-color: rgba(255,255,255,0.08);
+    margin: 16px 0;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 16px 0;
+}
+
+/* Waiting Page */
+.waiting-page {
+    background: #070b12;
+}
+
+.waiting-card {
+    background: #0f1420;
+    border-radius: clamp(28px, 6vw, 36px);
+    padding: clamp(32px, 8vw, 56px) clamp(24px, 6vw, 48px);
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    margin: 16px;
+}
+
+.waiting-icon {
+    font-size: clamp(48px, 12vw, 56px);
+    margin-bottom: 24px;
+    animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0.5; transform: scale(1); }
+}
+
+.waiting__title {
+    font-size: clamp(22px, 6vw, 28px);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.waiting__text {
+    color: #9aa4bf;
+    margin-bottom: 28px;
+    line-height: 1.5;
+    font-size: clamp(13px, 3.5vw, 15px);
+}
+
+.waiting__text p {
+    margin-bottom: 12px;
+}
+
+/* ========== АДАПТИВНЫЕ НАСТРОЙКИ ========== */
+
+/* Мобильные телефоны (до 480px) */
+@media (max-width: 480px) {
+    .main {
+        padding: 16px;
+    }
+    
+    .payment-card {
+        padding: 24px 20px;
+    }
+    
+    .back-link {
+        position: static;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    
+    .tariffs {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .tariff {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        text-align: left;
+    }
+    
+    .tariff-period {
+        margin-bottom: 0;
+        font-size: 16px;
+    }
+    
+    .tariff-price {
+        font-size: 24px;
+        margin-bottom: 0;
+    }
+    
+    .tariff-note {
+        display: none;
+    }
+    
+    .tariff-badge {
+        top: -10px;
+        font-size: 9px;
+        padding: 3px 10px;
+    }
+    
+    .wallet-number-large {
+        font-size: 16px;
+        word-break: break-all;
+    }
+    
+    .important-notice {
+        padding: 14px;
+    }
+    
+    .delivery-text {
+        font-size: 14px;
+    }
+    
+    .waiting-card {
+        padding: 32px 24px;
+    }
+}
+
+/* Планшеты (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .main {
+        padding: 32px;
+    }
+    
+    .payment-card {
+        padding: 40px 32px;
+    }
+    
+    .tariffs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .tariff {
+        padding: 20px 12px;
+    }
+    
+    .tariff-price {
+        font-size: 26px;
+    }
+    
+    .wallet-number-large {
+        font-size: 20px;
+    }
+}
+
+/* Ноутбуки (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .payment-container {
+        max-width: 760px;
+    }
+    
+    .tariffs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .payment-card {
+        padding: 44px 40px;
+    }
+}
+
+/* Десктопы (1025px+) */
+@media (min-width: 1025px) {
+    .payment-container {
+        max-width: 860px;
+    }
+    
+    .tariffs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .tariff:hover {
+        transform: translateY(-4px);
+    }
+    
+    .pay-btn:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Устройства с маленькой высотой экрана */
+@media (max-height: 700px) {
+    .main {
+        padding: 20px;
+    }
+    
+    .logo {
+        margin-bottom: 32px;
+    }
+    
+    .payment-card {
+        padding: 28px 32px;
+    }
+    
+    .tariffs {
+        margin-bottom: 20px;
+    }
+    
+    .wallet-section {
+        margin: 16px 0;
+    }
+}
+
+/* Улучшение touch-элементов для мобильных */
+@media (max-width: 768px) {
+    .btn, .pay-btn, .copy-btn-large, .tariff {
+        cursor: default;
+    }
+    
+    .btn:active, .pay-btn:active, .copy-btn-large:active, .tariff:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата — VPNbr</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <div class="container payment-container">
+            <div class="payment-card">
+                <div class="back-link">
+                    <a href="index.html" class="back-btn">← На главную</a>
+                </div>
+                
+                <div class="logo-mini">VPNbr</div>
+                
+                <h2 class="payment__title">Выберите тариф</h2>
+                <p class="payment__subtitle">Доступ открывается после подтверждения платежа</p>
+                
+                <div class="tariffs">
+                    <div class="tariff tariff--trial" data-amount="50" data-name="Пробный">
+                        <div class="tariff-period">Пробный период</div>
+                        <div class="tariff-price">50 ₽</div>
+                        <div class="tariff-note">7 дней</div>
+                    </div>
+                    <div class="tariff" data-amount="200" data-name="1 месяц">
+                        <div class="tariff-period">1 месяц</div>
+                        <div class="tariff-price">200 ₽</div>
+                    </div>
+                    <div class="tariff tariff--popular" data-amount="600" data-name="6 месяцев">
+                        <div class="tariff-badge">ВЫГОДНО</div>
+                        <div class="tariff-period">6 месяцев</div>
+                        <div class="tariff-price">600 ₽</div>
+                        <div class="tariff-note">100 ₽/мес</div>
+                    </div>
+                    <div class="tariff" data-amount="1050" data-name="12 месяцев">
+                        <div class="tariff-period">12 месяцев</div>
+                        <div class="tariff-price">1 050 ₽</div>
+                        <div class="tariff-note">87.5 ₽/мес</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="wallet-section">
+                    <div class="wallet-header">
+                        <span class="wallet-label-large">КОШЕЛЕК ДЛЯ ПЕРЕВОДА</span>
+                        <span class="arrow-down">↓</span>
+                    </div>
+                    <div class="wallet-number-large" id="wallet-number">2204 1201 3074 6072</div>
+                    <button class="copy-btn-large" onclick="copyWallet()">Копировать номер</button>
+                </div>
+                
+                <div class="important-notice">
+                    <div class="notice-icon">⚠️</div>
+                    <div class="notice-title">ВАЖНОЕ УВЕДОМЛЕНИЕ</div>
+                    <div class="notice-text">
+                        <strong>Рекомендуется выполнять перевод С МОБИЛЬНОГО ТЕЛЕФОНА через официальное приложение вашего банка (Сбер, Тинькофф, Альфа, ВТБ). Переводы через веб-версии сайтов банков МОГУТ БЛОКИРОВАТЬСЯ. Скопируйте номер кошелька выше и вставьте в приложение банка.</strong>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="selected-tariff-info">
+                    <span>Выбран тариф:</span>
+                    <strong id="selected-tariff-name">Пробный период (50 ₽)</strong>
+                </div>
+                
+                <button class="pay-btn" id="pay-button" onclick="proceedToPayment()">
+                    Перевести в ЮMoney
+                </button>
+                
+                <div class="delivery-notice">
+                    <div class="delivery-icon">📱</div>
+                    <div class="delivery-title">ПОСЛЕ ПЕРЕВОДА</div>
+                    <div class="delivery-text">ССЫЛКА НА VPN БУДЕТ ОТПРАВЛЕНА<br>В SMS НА НОМЕР ТЕЛЕФОНА</div>
+                    <div class="delivery-time">⏱ Ожидание: до 5 минут</div>
+                </div>
+                
+                <div class="instruction">
+                    🔹 Выберите тариф → скопируйте номер кошелька → переведите в приложении банка<br>
+                    🔹 В комментарии к переводу укажите номер телефона для получения доступа<br>
+                    🔹 После оплаты ссылка придет в SMS
+                </div>
+                
+                <hr>
+                
+                <div class="instruction">
+                    💳 Номер кошелька ЮMoney: <strong style="color:#2c5f8a">2204 1201 3074 6072</strong><br>
+                    Банк получателя: Vanilla / ЮMoney
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const YOOMONEY_WALLET = '2204120130746072';
+        let selectedAmount = 50;
+        let selectedName = 'Пробный период (50 ₽)';
+        
+        function copyWallet() {
+            const wallet = '2204120130746072';
+            navigator.clipboard.writeText(wallet);
+            alert('Номер кошелька скопирован');
+        }
+        
+        function proceedToPayment() {
+            const paymentUrl = `https://yoomoney.ru/transfer/quickpay?receiver=${YOOMONEY_WALLET}&sum=${selectedAmount}&comment=VPNbr_${selectedAmount}р`;
+            window.open(paymentUrl, '_blank');
+            
+            alert(`Сумма ${selectedAmount} ₽ (${selectedName}).\n\nПосле перевода в приложении банка, ссылка на VPN придет в SMS в течение 5 минут.\n\nНе закрывайте это окно до завершения перевода.`);
+            
+            setTimeout(() => {
+                window.location.href = 'waiting.html';
+            }, 2500);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const tariffs = document.querySelectorAll('.tariff');
+            const selectedNameSpan = document.getElementById('selected-tariff-name');
+            
+            tariffs.forEach(tariff => {
+                tariff.addEventListener('click', function() {
+                    tariffs.forEach(t => t.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedAmount = parseInt(this.getAttribute('data-amount'));
+                    
+                    const period = this.querySelector('.tariff-period').innerText;
+                    const price = this.querySelector('.tariff-price').innerText;
+                    selectedName = `${period} (${price})`;
+                    selectedNameSpan.innerText = selectedName;
+                });
+            });
+            
+            tariffs[0].classList.add('selected');
+            selectedAmount = 50;
+            selectedName = 'Пробный период (50 ₽)';
+            selectedNameSpan.innerText = selectedName;
+        });
+    </script>
+</body>
+</html>
